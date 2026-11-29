@@ -491,7 +491,8 @@ const studentsData = {
         ], 
         performance: "https://drive.google.com/file/d/1mvHaJ3xCdqSoxYDjtqHRqw_R67EuOnif/view?usp=sharing",
         isNewStudent: false 
-    }
+    },
+    "909": { name: "بدر", content: [{ title: "المحتوى الأسبوعي", url: "https://drive.google.com/file/d/1NuTp7bdIV4Fr-SVGhs3J-RgBQ9asG8Zr/view?usp=sharing" }], performance: null, performanceUnavailableButton: true }
 };
 const students = Object.keys(studentsData).map(code => ({ name: studentsData[code].name, code: code }));
 const TEACHER_WHATSAPP = "966556620887";
@@ -834,6 +835,7 @@ function loadStudentData(student) {
     contentList.innerHTML = contentHtml || '<div class="empty-message">لا يوجد محتوى حالياً</div>';
     const perfList = document.getElementById('performanceList');
     if (data.performance) { perfList.innerHTML = `<a href="${data.performance}" target="_blank" class="performance-link">📈 عرض نموذج تحليل الأداء</a>`; }
+    else if (data.performanceUnavailableButton) { perfList.innerHTML = `<a href="#" onclick="alert('غير متوفر حالياً'); return false;" class="performance-link">📈 تقييم المستوى والأداء</a>`; }
     else { perfList.innerHTML = '<div class="empty-message">غير متاح حالياً</div>'; }
 }
 function loadTeacherData() {
