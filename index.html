@@ -48,6 +48,7 @@ body::before {
 .menu-btn:active { transform: scale(0.97); }
 .menu-btn.content-btn { background: linear-gradient(135deg, #667eea, #764ba2); }
 .menu-btn.exam-btn { background: linear-gradient(135deg, #ff9966, #ff5e62); }
+.menu-btn.review-btn { background: linear-gradient(135deg, #11998e, #38ef7d); }
 .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; }
 .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 16px; border: none; border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 .btn-primary:active { transform: scale(0.98); }
@@ -199,6 +200,19 @@ input[type="text"]:focus { border-color: #667eea; }
 .exam-stat-lbl { font-size: 0.82rem; color: #475569; font-weight: 600; }
 .exam-toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #0f172a; color: #ffffff; padding: 0.75rem 1.35rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); z-index: 99999; opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; }
 .exam-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* أنماط جديدة لمراجعات النهائي */
+.review-subject-btn { padding: 30px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; border: none; cursor: pointer; color: white; font-weight: bold; width: 100%; font-size: 18px; }
+.review-subject-btn:hover { transform: translateY(-5px); }
+.review-subject-btn:active { transform: translateY(-2px); }
+.review-subject-btn.physics { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.review-subject-btn.stats { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.review-subject-btn.closed { background: linear-gradient(135deg, #bdc3c7, #2c3e50); cursor: not-allowed; opacity: 0.8; }
+.review-subject-btn .icon { font-size: 40px; }
+.review-sub-btn { padding: 25px 20px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; border: none; cursor: pointer; color: white; font-weight: bold; width: 100%; font-size: 18px; text-decoration: none; }
+.review-sub-btn:hover { transform: translateY(-3px); }
+.review-sub-btn.summary { background: linear-gradient(135deg, #667eea, #764ba2); }
+.review-sub-btn.exam { background: linear-gradient(135deg, #ff9966, #ff5e62); }
 </style>
 </head>
 <body>
@@ -229,6 +243,7 @@ input[type="text"]:focus { border-color: #667eea; }
         <div id="mainMenu" class="main-menu">
             <button onclick="showLogin()" class="menu-btn content-btn">📚 المحتويات ومصادر التعلم</button>
             <button onclick="showExamWelcome()" class="menu-btn exam-btn">📝 اختبارات الأقسام</button>
+            <button onclick="showReviewLogin()" class="menu-btn review-btn">📚 مراجعات النهائي</button>
         </div>
 
         <div id="loginSection" class="glass max-w-md mx-auto mt-6">
@@ -267,6 +282,23 @@ input[type="text"]:focus { border-color: #667eea; }
             <p id="examCodeError" class="text-red-500 text-center mt-4 text-sm hidden font-bold"></p>
         </div>
 
+        <!-- شاشة تسجيل الدخول لمراجعات النهائي -->
+        <div id="reviewLoginScreen" class="glass max-w-md mx-auto mt-6 text-center" style="display: none;">
+            <div class="text-6xl mb-4">🔒</div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">مراجعات النهائي محمية</h2>
+            <p class="text-gray-500 text-sm mb-6">هذا القسم محمي بكود خاص. اضغط على أيقونة واتساب لطلب كود الدخول من المعلم</p>
+            <button onclick="requestReviewCode()" class="btn-whatsapp mb-6">📱 اطلب كود الدخول عبر واتساب</button>
+            <div class="warning-box">
+                <strong class="text-lg" style="color: #9c4221;">⚠️ تنبيه مهم:</strong>
+                <p class="text-gray-700 mt-2">الكود صالح لمدة 5 ساعات فقط من لحظة توليده.<br>إذا خرجت من المنصة، يمكنك الدخول بنفس الكود خلال هذه المدة.<br>بعد 5 ساعات يتم حرق الكود تلقائياً وتحتاج لكود جديد.</p>
+            </div>
+            <div class="encouragement-box"><p class="text-gray-700">💪 راجع جيداً، فالفهم العميق هو مفتاح النجاح في الاختبارات النهائية</p></div>
+            <input id="reviewCodeInput" type="text" maxlength="10" placeholder="أدخل كود الدخول هنا">
+            <button onclick="enterReviewCode()" class="btn-primary">دخول المراجعات</button>
+            <button onclick="showMainMenu()" class="btn-secondary">رجوع للقائمة الرئيسية</button>
+            <p id="reviewCodeError" class="text-red-500 text-center mt-4 text-sm hidden font-bold"></p>
+        </div>
+
         <div id="examCategoriesScreen" class="categories-screen glass max-w-3xl mx-auto mt-6">
             <div class="text-center mb-10">
                 <div class="text-6xl mb-4">🎓</div>
@@ -278,6 +310,41 @@ input[type="text"]:focus { border-color: #667eea; }
                 <button onclick="showQuantitativeExams()" class="category-btn quantitative-btn"><span class="icon">🔢</span><span class="title">القسم الكمي</span><span class="subtitle">اضغط لبدء الاختبارات</span></button>
             </div>
             <div class="mt-10"><button onclick="showMainMenu()" class="btn-secondary max-w-xs mx-auto">رجوع للقائمة الرئيسية</button></div>
+        </div>
+
+        <!-- شاشة مواد مراجعات النهائي -->
+        <div id="reviewSubjectsScreen" class="categories-screen glass max-w-3xl mx-auto mt-6">
+            <div class="text-center mb-10">
+                <div class="text-6xl mb-4">📚</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-3">مراجعات النهائي</h2>
+                <p class="text-gray-600 text-lg">اختر المادة التي ترغب في مراجعة محتواها</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <button onclick="showPhysicsReview()" class="review-subject-btn physics"><span class="icon">⚛️</span><span class="title">الفيزياء Physics</span></button>
+                <button onclick="openReviewLink('https://beige-curtain.vercel.app')" class="review-subject-btn stats"><span class="icon">📊</span><span class="title">الإحصاء</span></button>
+                <button onclick="showClosedMessage()" class="review-subject-btn closed"><span class="icon">📐</span><span class="title">التفاضل والتكامل</span></button>
+                <button onclick="showClosedMessage()" class="review-subject-btn closed"><span class="icon">💻</span><span class="title">البرمجة الشيئية</span></button>
+                <button onclick="showClosedMessage()" class="review-subject-btn closed" style="grid-column: 1 / -1;"><span class="icon">🖥️</span><span class="title">مقدمة حوسبة</span></button>
+            </div>
+            <div class="mt-10"><button onclick="showMainMenu()" class="btn-secondary max-w-xs mx-auto">رجوع للقائمة الرئيسية</button></div>
+        </div>
+
+        <!-- شاشة الفرعية للفيزياء -->
+        <div id="physicsReviewScreen" class="categories-screen glass max-w-2xl mx-auto mt-6">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <h2 class="text-2xl font-black text-gray-800 flex items-center gap-2"><span>⚛️</span> الفيزياء Physics</h2>
+                <button onclick="backToReviewSubjects()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-bold hover:bg-gray-300 transition">رجوع</button>
+            </div>
+            <div class="grid grid-cols-1 gap-6 max-w-md mx-auto">
+                <a href="https://drive.google.com/file/d/12oozThh3g3-HKMF6eGHjrxutoa8c8Jmi/view?usp=sharing" target="_blank" class="review-sub-btn summary">
+                    <span style="font-size: 40px;">📝</span>
+                    <span>ملخص المحتوى والقوانين</span>
+                </a>
+                <a href="https://physicsfinalexam-1.vercel.app" target="_blank" class="review-sub-btn exam">
+                    <span style="font-size: 40px;">🚀</span>
+                    <span>الاختبارات</span>
+                </a>
+            </div>
         </div>
 
         <div id="verbalChoiceScreen" class="exams-list-screen glass max-w-2xl mx-auto mt-6 text-center">
@@ -449,17 +516,30 @@ input[type="text"]:focus { border-color: #667eea; }
                 <h2 class="text-2xl font-bold text-gray-800">🛠️ لوحة الدعم الفني</h2>
                 <button onclick="logout()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg">خروج</button>
             </div>
+            
+            <!-- كود اختبارات الأقسام (5 دقائق) -->
             <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl p-6 mb-6 text-center">
-                <h3 class="text-lg font-bold mb-3">🔑 كود دخول الاختبار الحالي</h3>
+                <h3 class="text-lg font-bold mb-3">🔑 كود دخول اختبارات الأقسام الحالي (صالح لمدة 5 دقائق)</h3>
                 <button onclick="generateNewCode()" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition">عرض الكود الحالي</button>
                 <div id="generatedCode" class="mt-4 text-4xl font-black tracking-widest hidden text-yellow-300"></div>
                 <div id="codeTimer" class="mt-2 text-sm font-bold text-yellow-200 hidden"></div>
                 <button id="copyCodeBtn" onclick="copyCode()" class="hidden mt-3 bg-green-500 text-white py-2 px-6 rounded-lg hover:bg-green-600">📋 نسخ الكود</button>
                 <button id="sendCodeBtn" onclick="sendCodeToStudent()" class="hidden mt-3 bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700">📱 إرسال عبر واتساب</button>
             </div>
+
+            <!-- كود مراجعات النهائي (5 ساعات) -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl p-6 mb-6 text-center">
+                <h3 class="text-lg font-bold mb-3">🔑 كود مراجعات النهائي الحالي (صالح لمدة 5 ساعات)</h3>
+                <button onclick="generateNewReviewCode()" class="bg-white text-emerald-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition">عرض كود المراجعات</button>
+                <div id="generatedReviewCode" class="mt-4 text-4xl font-black tracking-widest hidden text-yellow-300"></div>
+                <div id="reviewCodeTimer" class="mt-2 text-sm font-bold text-yellow-200 hidden"></div>
+                <button id="copyReviewCodeBtn" onclick="copyReviewCode()" class="hidden mt-3 bg-green-500 text-white py-2 px-6 rounded-lg hover:bg-green-600">📋 نسخ كود المراجعات</button>
+                <button id="sendReviewCodeBtn" onclick="sendReviewCodeToStudent()" class="hidden mt-3 bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700">📱 إرسال كود المراجعات عبر واتساب</button>
+            </div>
+
             <div class="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-4 mb-6">
                 <p class="text-sm text-gray-700"><strong>💡 كيف يعمل هذا الكود؟</strong></p>
-                <p class="text-sm text-gray-700 mt-2">يعتمد الكود على خوارزمية الوقت المشترك. جهازك وجهاز الطالب يحسبان نفس الكود تلقائياً بناءً على الوقت الحالي. الكود يتغير ويحرق نفسه تلقائياً كل 5 دقائق بالضبط دون الحاجة لقاعدة بيانات.</p>
+                <p class="text-sm text-gray-700 mt-2">يعتمد الكود على خوارزمية الوقت المشترك. جهازك وجهاز الطالب يحسبان نفس الكود تلقائياً بناءً على الوقت الحالي. الكود يتغير ويحرق نفسه تلقائياً كل 5 دقائق (للاختبارات) أو 5 ساعات (للمراجعات) بالضبط دون الحاجة لقاعدة بيانات.</p>
             </div>
             <div class="bg-gray-50 p-4 rounded-xl mb-6">
                 <h3 class="font-bold text-gray-700 mb-3">👥 قائمة الطلاب والأكواد</h3>
@@ -525,7 +605,6 @@ let examSessionStart = null, lastActivityTime = null, examTimeoutInterval = null
 const PLATFORM_SECRET = "SalamahPlatform2026SecretKey";
 
 function get5MinWindow() {
-    // يرجع رقماً فريداً يمثل كل نافذة زمنية مدتها 5 دقائق (300,000 ميلي ثانية)
     return Math.floor(Date.now() / (5 * 60 * 1000));
 }
 
@@ -542,7 +621,7 @@ function simpleHash(str) {
 function getTimeBasedExamCode() {
     const windowId = get5MinWindow();
     const hash = simpleHash(windowId.toString() + PLATFORM_SECRET);
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // تم استبعاد I, 1, O, 0 لتجنب اللبس
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let code = "";
     let currentHash = hash;
     for (let i = 0; i < 6; i++) {
@@ -598,6 +677,74 @@ function enterExamCode() {
     errorDiv.classList.add('hidden'); 
     startExam();
 }
+
+// ==========================================
+// نظام كود الدخول لمراجعات النهائي (5 ساعات)
+// ==========================================
+function get5HourWindow() {
+    return Math.floor(Date.now() / (5 * 60 * 60 * 1000));
+}
+
+function getTimeBasedReviewCode() {
+    const windowId = get5HourWindow();
+    const hash = simpleHash(windowId.toString() + PLATFORM_SECRET + "REVIEW");
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+    let currentHash = hash;
+    for (let i = 0; i < 6; i++) {
+        currentHash = (currentHash * 1103515245 + 12345) & 0x7fffffff;
+        code += chars.charAt(currentHash % chars.length);
+    }
+    return code;
+}
+
+function updateReviewCodeCountdown() {
+    const now = Date.now();
+    const windowMs = 5 * 60 * 60 * 1000;
+    const timeLeft = windowMs - (now % windowMs);
+    const hours = Math.floor(timeLeft / 3600000);
+    const minutes = Math.floor((timeLeft % 3600000) / 60000);
+    const seconds = Math.floor((timeLeft % 60000) / 1000);
+    const timerEl = document.getElementById('reviewCodeTimer');
+    if (timerEl) {
+        timerEl.textContent = `⏳ ينتهي الكود الحالي خلال: ${hours} ساعة و ${minutes} دقيقة و ${seconds} ثانية`;
+    }
+}
+setInterval(updateReviewCodeCountdown, 1000);
+
+function generateNewReviewCode() {
+    const code = getTimeBasedReviewCode();
+    document.getElementById('generatedReviewCode').textContent = code;
+    document.getElementById('generatedReviewCode').classList.remove('hidden');
+    document.getElementById('reviewCodeTimer').classList.remove('hidden');
+    document.getElementById('copyReviewCodeBtn').classList.remove('hidden');
+    document.getElementById('sendReviewCodeBtn').classList.remove('hidden');
+    updateReviewCodeCountdown();
+}
+
+function copyReviewCode() { 
+    navigator.clipboard.writeText(getTimeBasedReviewCode()).then(() => alert('✅ تم نسخ كود المراجعات: ' + getTimeBasedReviewCode())); 
+}
+
+function sendReviewCodeToStudent() {
+    const msg = `كود دخول مراجعات النهائي الخاص بك هو: ${getTimeBasedReviewCode()}\n\n⚠️ ملاحظة هامة: هذا الكود صالح لمدة 5 ساعات فقط من لحظة إرساله، وبعدها يتم حرقه وتغييره تلقائياً.`;
+    window.open(`https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function enterReviewCode() {
+    const input = document.getElementById('reviewCodeInput').value.trim().toUpperCase();
+    const errorDiv = document.getElementById('reviewCodeError');
+    if (!input) { errorDiv.textContent = '❌ يرجى إدخال الكود'; errorDiv.classList.remove('hidden'); return; }
+    
+    if (input !== getTimeBasedReviewCode()) { 
+        errorDiv.textContent = '❌ الكود غير صحيح أو انتهت صلاحيته (5 ساعات). يرجى طلب كود جديد من المعلم.'; 
+        errorDiv.classList.remove('hidden'); 
+        return; 
+    }
+    
+    errorDiv.classList.add('hidden'); 
+    showReviewSubjects();
+}
 // ==========================================
 
 function hideMainScreens() {
@@ -607,14 +754,15 @@ function hideMainScreens() {
     });
     document.getElementById('errorMsg').classList.add('hidden');
     document.getElementById('examCodeError').classList.add('hidden');
+    document.getElementById('reviewCodeError').classList.add('hidden');
 }
 
 function hideExamScreens() {
-    ['examWelcomeScreen', 'examLoginScreen'].forEach(id => {
+    ['examWelcomeScreen', 'examLoginScreen', 'reviewLoginScreen'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
-    ['examCategoriesScreen', 'verbalChoiceScreen', 'verbalExamsList', 'frequentVerbalExamsList', 'quantitativeChoiceScreen', 'quantitativeExamsList'].forEach(id => {
+    ['examCategoriesScreen', 'verbalChoiceScreen', 'verbalExamsList', 'frequentVerbalExamsList', 'quantitativeChoiceScreen', 'quantitativeExamsList', 'reviewSubjectsScreen', 'physicsReviewScreen'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove('active');
     });
@@ -627,6 +775,7 @@ function showMainMenu() {
     document.getElementById('mainMenu').style.display = 'flex';
     document.getElementById('loginCode').value = '';
     document.getElementById('examCodeInput').value = '';
+    document.getElementById('reviewCodeInput').value = '';
 }
 
 function showLogin() { 
@@ -648,7 +797,15 @@ function showExamLogin() {
     document.getElementById('examLoginScreen').style.display = 'block'; 
 }
 
+function showReviewLogin() {
+    hideMainScreens();
+    hideExamScreens();
+    document.getElementById('mainPage').style.display = 'block';
+    document.getElementById('reviewLoginScreen').style.display = 'block';
+}
+
 function requestExamCode() { window.open(`https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent("مرحباً أ. سلامة، أود الحصول على كود الدخول لاختبارات الأقسام. اسمي: ___________")}`, '_blank'); }
+function requestReviewCode() { window.open(`https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent("مرحباً أ. سلامة، أود الحصول على كود الدخول لمراجعات النهائي. اسمي: ___________")}`, '_blank'); }
 
 function startExam() { 
     hideExamScreens();
@@ -656,6 +813,29 @@ function startExam() {
     examSessionStart = Date.now(); 
     lastActivityTime = Date.now(); 
     startActivityMonitor(); 
+}
+
+function showReviewSubjects() {
+    hideExamScreens();
+    document.getElementById('reviewSubjectsScreen').classList.add('active');
+}
+
+function showPhysicsReview() {
+    hideExamScreens();
+    document.getElementById('physicsReviewScreen').classList.add('active');
+}
+
+function backToReviewSubjects() {
+    hideExamScreens();
+    document.getElementById('reviewSubjectsScreen').classList.add('active');
+}
+
+function openReviewLink(url) {
+    window.open(url, '_blank');
+}
+
+function showClosedMessage() {
+    alert('مغلق حالياً');
 }
 
 function showVerbalExams() { 
