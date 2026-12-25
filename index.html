@@ -207,12 +207,14 @@ input[type="text"]:focus { border-color: #667eea; }
 .review-subject-btn:active { transform: translateY(-2px); }
 .review-subject-btn.physics { background: linear-gradient(135deg, #4facfe, #00f2fe); }
 .review-subject-btn.stats { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.review-subject-btn.calculus { background: linear-gradient(135deg, #f093fb, #f5576c); }
 .review-subject-btn.closed { background: linear-gradient(135deg, #bdc3c7, #2c3e50); cursor: not-allowed; opacity: 0.8; }
 .review-subject-btn .icon { font-size: 40px; }
 .review-sub-btn { padding: 25px 20px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; border: none; cursor: pointer; color: white; font-weight: bold; width: 100%; font-size: 18px; text-decoration: none; }
 .review-sub-btn:hover { transform: translateY(-3px); }
 .review-sub-btn.summary { background: linear-gradient(135deg, #667eea, #764ba2); }
 .review-sub-btn.exam { background: linear-gradient(135deg, #ff9966, #ff5e62); }
+.review-sub-btn.exam2 { background: linear-gradient(135deg, #11998e, #38ef7d); }
 </style>
 </head>
 <body>
@@ -322,7 +324,7 @@ input[type="text"]:focus { border-color: #667eea; }
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                 <button onclick="showPhysicsReview()" class="review-subject-btn physics"><span class="icon">⚛️</span><span class="title">الفيزياء Physics</span></button>
                 <button onclick="openReviewLink('https://beige-curtain.vercel.app')" class="review-subject-btn stats"><span class="icon">📊</span><span class="title">الإحصاء</span></button>
-                <button onclick="showClosedMessage()" class="review-subject-btn closed"><span class="icon">📐</span><span class="title">التفاضل والتكامل</span></button>
+                <button onclick="showCalculusReview()" class="review-subject-btn calculus"><span class="icon">📐</span><span class="title">التفاضل والتكامل</span></button>
                 <button onclick="showClosedMessage()" class="review-subject-btn closed"><span class="icon">💻</span><span class="title">البرمجة الشيئية</span></button>
                 <button onclick="showClosedMessage()" class="review-subject-btn closed" style="grid-column: 1 / -1;"><span class="icon">🖥️</span><span class="title">مقدمة حوسبة</span></button>
             </div>
@@ -343,6 +345,28 @@ input[type="text"]:focus { border-color: #667eea; }
                 <a href="https://physicsfinalexam-1.vercel.app" target="_blank" class="review-sub-btn exam">
                     <span style="font-size: 40px;">🚀</span>
                     <span>الاختبارات</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- شاشة الفرعية للتفاضل والتكامل -->
+        <div id="calculusReviewScreen" class="categories-screen glass max-w-2xl mx-auto mt-6">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <h2 class="text-2xl font-black text-gray-800 flex items-center gap-2"><span>📐</span> التفاضل والتكامل</h2>
+                <button onclick="backToReviewSubjects()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-bold hover:bg-gray-300 transition">رجوع</button>
+            </div>
+            <div class="grid grid-cols-1 gap-6 max-w-md mx-auto">
+                <a href="https://drive.google.com/file/d/1vhXWjJP6qbTWl5x7Y5qUMIGmpn438bkV/view?usp=sharing" target="_blank" class="review-sub-btn summary">
+                    <span style="font-size: 40px;">📝</span>
+                    <span>الملخص الشامل</span>
+                </a>
+                <a href="https://camel-helmet-xi.vercel.app" target="_blank" class="review-sub-btn exam">
+                    <span style="font-size: 40px;">🚀</span>
+                    <span>الاختبار الأول (اختياري)</span>
+                </a>
+                <a href="https://cinereous-envelope-gamma.vercel.app" target="_blank" class="review-sub-btn exam2">
+                    <span style="font-size: 40px;">🔗</span>
+                    <span>الاختبار الثاني (توصيل / T/F)</span>
                 </a>
             </div>
         </div>
@@ -762,7 +786,7 @@ function hideExamScreens() {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
-    ['examCategoriesScreen', 'verbalChoiceScreen', 'verbalExamsList', 'frequentVerbalExamsList', 'quantitativeChoiceScreen', 'quantitativeExamsList', 'reviewSubjectsScreen', 'physicsReviewScreen'].forEach(id => {
+    ['examCategoriesScreen', 'verbalChoiceScreen', 'verbalExamsList', 'frequentVerbalExamsList', 'quantitativeChoiceScreen', 'quantitativeExamsList', 'reviewSubjectsScreen', 'physicsReviewScreen', 'calculusReviewScreen'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove('active');
     });
@@ -823,6 +847,11 @@ function showReviewSubjects() {
 function showPhysicsReview() {
     hideExamScreens();
     document.getElementById('physicsReviewScreen').classList.add('active');
+}
+
+function showCalculusReview() {
+    hideExamScreens();
+    document.getElementById('calculusReviewScreen').classList.add('active');
 }
 
 function backToReviewSubjects() {
